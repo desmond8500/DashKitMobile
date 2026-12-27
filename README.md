@@ -1,5 +1,11 @@
 # DashKitMobile
 
+## Version web mobile
+
+[Ouvrir DashKitMobile](https://dashkitmobile.netlify.app/)
+
+Netlify construit la branche main avec Node 22 et publie dist. L’API reste sur https://dashkits.yonkou.info/api/dashkits. Dans Synchro, saisir le jeton Sanctum. Pour un nouvel appareil, récupérer les données avant le premier envoi. Le stockage local est propre au navigateur et à l’origine.
+
 ## Ionic 8 et Capacitor 7 pour Android
 
 À la racine du dépôt avec Node 22, Android Studio et JDK 21 disponibles, exécuter dans cet ordre.
