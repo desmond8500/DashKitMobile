@@ -8,9 +8,27 @@ header,.tools{flex-wrap:wrap}.tools{display:flex;gap:7px;margin:12px 0}.tools .a
 @media(max-width:540px){header{padding:12px 3%;gap:4px}header button{padding:7px;font-size:12px}header strong{font-size:18px}.tools button{flex:auto}.strip{font-size:14px}article{padding:13px}#overview form{width:100%}#overview input{flex:1}}
 @media print{#overview,.tools,#extra,.strip button,dialog button{display:none!important}body:has(dialog[open]) main{display:none}dialog[open]{position:static;max-height:none!important}dialog::backdrop{background:white}}
 [hidden]{display:none!important}button:disabled{opacity:.52;cursor:default}ion-app header{padding-top:calc(16px + env(safe-area-inset-top))}ion-app main{padding-bottom:env(safe-area-inset-bottom)}
+#loginPage{min-height:100dvh;background:#eef5f2;display:grid;place-items:center;padding:30px 18px}.loginShell{display:grid;grid-template-columns:45% 55%;width:min(940px,100%);background:white;overflow:hidden;border-radius:24px;box-shadow:0 20px 55px #173d3414}.brandPanel{background:linear-gradient(145deg,#103d40,#09594e);color:white;padding:42px;display:flex;flex-direction:column;justify-content:space-between}.wordmark{display:flex;align-items:center;font-size:27px;font-weight:750;letter-spacing:-1px}.wordmark span,.wordmark svg{color:#92edc2}.wordmark svg{margin:0 9px 0 0;width:38px}.intro h2{font-size:32px;line-height:1.15;letter-spacing:-1px}.intro p{color:#c1e5d9;line-height:1.65;font-size:15px}.art svg{width:100%;max-height:197px}.loginSide{padding:48px clamp(28px,5vw,65px)}#loginForm h1{font-size:31px}#loginForm p{font-size:15px;margin:6px 0 28px}#loginForm label{font-weight:600;font-size:14px;margin:19px 0 7px}#loginForm input:not([type=checkbox]){padding:13px;font-size:16px;background:#fbfdfc}#loginForm input:focus{outline:2px solid #1b987b}.passwrap{position:relative}.passwrap button{position:absolute;right:5px;top:5px;border:none;background:none;color:#00765f;font-size:13px}#loginForm #loginPassword{padding-right:94px}.remember{display:flex;align-items:center;gap:9px}#loginForm .remember{font-weight:400}.remember input{width:17px;height:17px;margin:0;accent-color:#007b64}.wide{width:100%;padding:13px;margin-top:12px}#loginMessage{font-size:14px;color:#a4421a}#loginForm summary{cursor:pointer;font-size:13px;margin-top:20px;color:#38645e}#loginForm details p{font-size:13px;margin:10px 0}#accountButton{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:170px}
+@media(max-width:720px){#loginPage{padding:0;display:block;background:white}.loginShell{display:block;border-radius:0;box-shadow:none}.brandPanel{padding:calc(24px + env(safe-area-inset-top)) 25px 24px}.intro,.art{display:none}.loginSide{padding:34px 7%}.loginSide form{max-width:420px;margin:auto}}
 </style>
-<ion-app><ion-content><header><strong>Dash<em>Kits</em></strong><button class=right onclick="syncBox()">Synchro</button><button onclick="backup()">Exporter</button><button onclick="restore.click()">Importer</button><input hidden style="display:none" type=file id=restore accept=".json"></header>
-<main><div class=flex><h2>Mes kits</h2><button class="right green" onclick="edit(-2)">＋ Nouveau kit</button></div><nav></nav><div id=overview></div><div id=bodykit></div><div id=extra></div><p id=statusline></p></main></ion-content></ion-app><script type=module src="/main.js"></script>
+<ion-app><ion-content><div id="loginPage">
+<div class="loginShell">
+<div class="brandPanel">
+<div class="wordmark"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M5 16 24 6l19 10v19L24 45 5 35zM5 16l19 10 19-10M24 26v19M14 11l20 10v8"/></svg>Dash<span>Kits</span></div>
+<div class="intro"><h2>Tout ton matériel,<br>au même endroit.</h2><p>Vérifie le contenu de tes kits et retrouve tes inventaires sur chaque appareil.</p></div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 380 220" width="100%" fill="none" stroke-linejoin="round"><g stroke="#65cbb2" opacity=".26"><path d="M0 145 249 19m-177 172L370 41M133 215 380 88M5 80l260 134M49 44l282 143M126 13l249 133"/></g><path fill="#0a3432" d="m45 142 165-81 137 73-166 82z"/><g stroke="#102f33" stroke-width="3"><path fill="#77ddba" d="m57 96 156-74 112 56-156 76z"/><path fill="#2b9e84" d="m57 96 112 58v53L57 149z"/><path fill="#167762" d="m169 154 156-76v53l-156 76z"/><path d="m57 115 112 58 156-76"/><path stroke="#104744" stroke-width="15" d="M153 89V60l62-30v29"/><path stroke="#a4f3cc" stroke-width="5" d="m154 57 60-29"/><path fill="#ffd692" d="m192 153 16-8v23l-16 8zm91-44 16-8v23l-16 8z"/></g><circle cx="304" cy="156" r="29" fill="#dbffe8"/><path d="m292 156 8 8 16-18" stroke="#137563" stroke-linecap="round" stroke-width="5"/></svg></div>
+</div>
+<div class="loginSide"><form id="loginForm">
+<h1>Connexion</h1><p>Accède à ton espace DashKits.</p>
+<label>Adresse e-mail<input type="email" id="loginEmail" placeholder="nom@entreprise.com" autocomplete="username" required maxlength="254"></label>
+<label for="loginPassword">Mot de passe</label><div class="passwrap"><input type="password" id="loginPassword" autocomplete="current-password" placeholder="Ton mot de passe" required maxlength="512"><button type="button" id="reveal">Afficher</button></div>
+<label class="remember"><input type="checkbox" id="rememberMe">Rester connecté pendant 30 jours</label>
+<div id="loginMessage" role="status" aria-live="polite"></div>
+<button class="green wide" id="signIn">Se connecter</button>
+<button class="wide" type="button" id="guest">Continuer en local</button>
+<details><summary>Première connexion ou mot de passe oublié ?</summary><p>Demande à l’administrateur de définir un mot de passe pour l’adresse associée à ton inventaire.</p></details>
+</form></div></div></div><div id=inventory hidden><header><strong>Dash<em>Kits</em></strong><button id=accountButton class=right onclick="openAccount()">Connexion</button><button onclick="syncBox()">Synchro</button><button onclick="backup()">Exporter</button><button onclick="restore.click()">Importer</button><input hidden style="display:none" type=file id=restore accept=".json"></header>
+<main><div class=flex><h2>Mes kits</h2><button class="right green" onclick="edit(-2)">＋ Nouveau kit</button></div><nav></nav><div id=overview></div><div id=bodykit></div><div id=extra></div><p id=statusline></p></main></div></ion-content></ion-app><script type=module src="/main.js"></script>
 <dialog><form><h2 id=heading></h2><label>Nom<input id=nom required maxlength=80 pattern=".*\S.*"></label><div id=fields class=flex><label>Quantité<input type=number min=0 max=99999 required id=q></label><label>Prix unitaire (FCFA)<input type=number required min=0 max=999999999 id=price></label></div><label>Photo<input type=file accept="image/*" id=photo></label><div class=flex id=preview></div><br><div class=flex><button type=button id=del>Supprimer</button><button type=button class=right onclick="modal.close()">Annuler</button><button class=green id=save>Valider</button></div></form></dialog>
 <dialog id=panel></dialog><script>
 const QR=(()=>{const mods={},cache={};function require(n){if(!cache[n]){let m=cache[n]={};mods[n](m,require)}return cache[n].exports}
@@ -1287,7 +1305,7 @@ function showPhoto(){preview.innerHTML=img?pic({img})+'<button type=button oncli
 photo.onchange=async()=>{let t=++token,f=photo.files[0];if(!f)return;save.disabled=true;try{let b=await createImageBitmap(f),c=document.createElement('canvas'),r=Math.min(1,480/Math.max(b.width,b.height));if(t!==token)return;c.width=b.width*r;c.height=b.height*r;c.getContext('2d').drawImage(b,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.78);showPhoto()}catch{alert('Photo illisible')}finally{if(t===token)save.disabled=false}}
 function edit(i){mode="stock";token++;save.disabled=false;let kit=i<0,a=kit?kits:kits[idx].items,j=i===-1?idx:i,x=a[j];heading.textContent=(x?'Modifier':'Ajouter')+(kit?' un kit':' un article');nom.value=x?.n||'';fields.style.display=kit?'none':'flex';q.min=kit?0:(x?.lost||0)+(x?.bad||0);q.value=x?.q??1;price.value=x?.p??0;photo.value='';img=x?.img||'';showPhoto();del.hidden=!x
 del.onclick=()=>{if(confirm('Supprimer « '+x.n+' »'+(kit?' et tout son contenu':'')+' ?')){a.splice(j,1);if(kit)idx=0;modal.close();commit()}}
-$('form').onsubmit=e=>{e.preventDefault();if(save.disabled)return;let y=x||(kit?{items:[]}:{});Object.assign(y,{n:nom.value.trim(),img});if(!kit)Object.assign(y,{q:+q.value,p:+price.value});if(!kit&&x)x.ok=false;if(!x){a.push(y);if(kit)idx=a.length-1}modal.close();commit()};modal.showModal()}
+$('dialog form').onsubmit=e=>{e.preventDefault();if(save.disabled)return;let y=x||(kit?{items:[]}:{});Object.assign(y,{n:nom.value.trim(),img});if(!kit)Object.assign(y,{q:+q.value,p:+price.value});if(!kit&&x)x.ok=false;if(!x){a.push(y);if(kit)idx=a.length-1}modal.close();commit()};modal.showModal()}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'}));a.download='DashKits.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 let mode='stock',historyLog=[],before=[],version=0,dirty=true,endpoint='',auth='',busy=false
 const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase()
@@ -1318,7 +1336,7 @@ function changes(){
  }}
 }
 function persist(){
- try{localStorage.dk2=JSON.stringify({...snapshot(),version,dirty,endpoint});return true}catch{return false}
+ try{localStorage[cacheKey]=JSON.stringify({...snapshot(),version,dirty,endpoint});return true}catch{return false}
 }
 function commit(msg){normalize(kits);changes();if(msg)record(kits[idx],msg);before=compact();dirty=true;let ok=persist();render();if(!ok)alert('Espace local insuffisant. Exporte immédiatement une copie JSON avant de fermer.')}
 function render(){
@@ -1355,24 +1373,119 @@ function labelQR(k){let url=location.protocol==='https:'&&location.hostname!=='l
  for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(qr.isDark(i,j))path+='M'+j+' '+i+'h1v1h-1z'
  popup('<center><h2>'+esc(k.n)+'</h2><svg viewBox="-4 -4 '+(n+8)+' '+(n+8)+'" shape-rendering="crispEdges"><path d="'+path+'"/></svg><code>'+k.id+'</code><p>Scanne ce code avec ton téléphone. En local, reporte le numéro dans « Code du kit ».</p><button onclick="search.value=String();rows();print()">Imprimer l’étiquette</button></center>')}
 restore.onchange=async()=>{try{let a=parseData(JSON.parse(await restore.files[0].text()));if(confirm('Remplacer les kits et leur journal par cette sauvegarde ?')){kits=a.kits;historyLog=a.log;before=compact();idx=0;mode='stock';commit()}}catch(e){alert('Sauvegarde invalide : '+e.message)}restore.value=''}
-function syncBox(){popup('<h2>Synchronisation Laravel</h2><p>Envoie ou récupère tous les kits et le journal de ton compte. Pour un nouvel appareil, commence par récupérer les données.</p><label>URL complète de l’API<input type=url placeholder="https://dashkits.yonkou.info/api/dashkits" id=serverUrl></label><label>Jeton Sanctum<input type=password autocomplete=off id=keyInput></label><p id=feedback></p><div class=flex><button onclick="syncNow(false)">Récupérer</button><button class=green onclick="syncNow(true)">Envoyer</button></div>');serverUrl.value=endpoint||"https://dashkits.yonkou.info/api/dashkits";keyInput.value=auth;serverUrl.oninput=()=>{keyInput.value=''};panel.oncancel=e=>{if(busy)e.preventDefault()}}
+function syncBox(){if(account){
+ popup('<h2>Synchronisation</h2><p>'+esc(account.email)+'</p><p>Récupérer remplace cet inventaire par la sauvegarde du serveur. Envoyer sauvegarde les kits et le journal de ce compte.</p><p id=feedback></p><div class=flex><button onclick="syncNow(false)">Récupérer</button><button class=green onclick="syncNow(true)">Envoyer</button></div>')
+ panel.oncancel=e=>{if(busy)e.preventDefault()};return
+}popup('<h2>Synchronisation Laravel</h2><p>Envoie ou récupère tous les kits et le journal de ton compte. Pour un nouvel appareil, commence par récupérer les données.</p><label>URL complète de l’API<input type=url placeholder="https://dashkits.yonkou.info/api/dashkits" id=serverUrl></label><label>Jeton Sanctum<input type=password autocomplete=off id=keyInput></label><p id=feedback></p><div class=flex><button onclick="syncNow(false)">Récupérer</button><button class=green onclick="syncNow(true)">Envoyer</button></div>');serverUrl.value=endpoint||"https://dashkits.yonkou.info/api/dashkits";keyInput.value=auth;serverUrl.oninput=()=>{keyInput.value=''};panel.oncancel=e=>{if(busy)e.preventDefault()}}
 async function syncNow(push){
  if(busy)return
- let url=serverUrl.value.trim(),key=keyInput.value.trim()
+ let url=account?API:serverUrl.value.trim(),key=account?auth:keyInput.value.trim()
  if(!/^https:\/\//i.test(url)||!key)return feedback.textContent='URL HTTPS et jeton requis.'
  if(!push&&!confirm('Remplacer les données locales par la copie du serveur ? Exporte d’abord toute modification à conserver.'))return
  busy=true;panel.querySelectorAll('button,input').forEach(b=>b.disabled=true);feedback.textContent='Synchronisation en cours…'
  try{
  let r=await fetch(url,{method:push?'PUT':'GET',redirect:'error',signal:AbortSignal.timeout(30000),headers:{Authorization:'Bearer '+key,Accept:'application/json','Content-Type':'application/json'},body:push?JSON.stringify({version:endpoint===url?version:0,data:snapshot()}):undefined})
+ if(account&&r.status===401){forgetLogin();alert('Session expirée. Reconnecte-toi.');location.reload();return}
  if(!r.ok)throw Error(({409:'Version différente. Exporte ta copie, puis récupère la version distante avant de réconcilier les modifications.',401:'Jeton refusé.',403:'Accès refusé.',404:'Aucune sauvegarde ou route absente.',413:'Sauvegarde trop volumineuse.'})[r.status]||'Erreur HTTP '+r.status)
  let a=await r.json();if(!Number.isSafeInteger(a.version))throw Error('Réponse invalide')
  if(!push){let v=parseData(a.data);kits=v.kits;historyLog=v.log;before=compact();idx=0;mode='stock'}
  endpoint=url;version=a.version;dirty=false;auth=key;render();feedback.textContent='Version '+version+' synchronisée.'+(persist()?'':' Export local conseillé, stockage saturé.')
  }catch(e){feedback.textContent=e.message}finally{busy=false;panel.querySelectorAll('button,input').forEach(b=>b.disabled=false)}
 }
-try{let raw=localStorage.dk2;if(raw){let v=parseData(JSON.parse(raw));kits=v.kits;historyLog=v.log;version=v.version;dirty=v.dirty;endpoint=v.endpoint}normalize(kits);persist()}catch(e){normalize(kits);alert('Lecture locale impossible. Vérifie ta sauvegarde avant toute modification.')}
-before=compact();render();if(location.hash)locate(location.hash);window.addEventListener('hashchange',()=>locate(location.hash))
-
+const API='https://dashkits.yonkou.info/api/dashkits'
+let account=null,cacheKey='dk2',expiryTimer
+function loginBusy(b){for(const field of loginForm.elements)field.disabled=b}
+function forgetLogin(){
+ try{sessionStorage.removeItem('dkSession');localStorage.removeItem('dkSession')}catch{}
+}
+async function apiSession(action,credential='',body=null){
+ const headers={Accept:'application/json'}
+ if(credential)headers.Authorization='Bearer '+credential
+ if(body)headers['Content-Type']='application/json'
+ const response=await fetch(API+'/auth/'+action,{method:action==='me'?'GET':'POST',headers,body:body?JSON.stringify(body):undefined,redirect:'error',credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(15000)})
+ if(!response.ok){
+   const err=Error(({401:action==='login'?'E-mail ou mot de passe incorrect.':'Session expirée. Reconnecte-toi.',404:'Connexion indisponible. Le serveur doit être mis à jour. Le mode local reste disponible.',422:'Vérifie ton adresse e-mail et ton mot de passe.',429:'Trop de tentatives. Réessaie dans une minute.'})[response.status]||'Erreur serveur '+response.status)
+   err.status=response.status;throw err
+ }
+ return action==='logout'?null:response.json()
+}
+function describe(e){return e.status?e.message:'Connexion au serveur impossible. Vérifie le réseau ou continue en local.'}
+function openAccount(){
+ if(!account){location.reload();return}
+ popup('<h2>Mon compte</h2><p>'+esc(account.email)+'</p><p>Session valide jusqu’au '+new Date(account.expires).toLocaleString('fr-FR')+'.</p><p>Les kits de ce compte restent enregistrés sur cet appareil. Pense à synchroniser tes modifications avant de partir.</p><button id=logoutButton>Se déconnecter</button>')
+ logoutButton.onclick=async()=>{
+   logoutButton.disabled=true
+   try{await apiSession('logout',auth)}
+   catch(e){if(e.status!==401)alert('Déconnexion locale uniquement. Le serveur n’a pas confirmé la révocation de la session.')}
+   forgetLogin();location.reload()
+ }
+}
+async function enterInventory(session){
+ account=session
+ let importLocal=false
+ if(account){
+   cacheKey='dk2.account.'+account.id
+   auth=account.token;endpoint=API;kits=[]
+   accountButton.textContent='Mon compte'
+   function checkExpiry(){
+     let delay=Date.parse(account.expires)-Date.now()
+     if(delay<=0){forgetLogin();location.reload();return}
+     expiryTimer=setTimeout(checkExpiry,Math.min(delay,86400000))
+   }
+   checkExpiry()
+ }
+ try{
+   const raw=localStorage.getItem(cacheKey)
+   if(raw){
+     let v=parseData(JSON.parse(raw));kits=v.kits;historyLog=v.log;version=v.version;dirty=v.dirty;endpoint=account?API:v.endpoint
+   }else if(account){
+     const res=await fetch(API,{headers:{Authorization:'Bearer '+auth,Accept:'application/json'},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15000)})
+     if(res.ok){
+       const a=await res.json(),v=parseData(a.data)
+       kits=v.kits;historyLog=v.log;version=a.version;dirty=false
+     }else if(res.status===404){
+       const legacy=localStorage.dk2||localStorage.dashkits
+       if(legacy&&confirm('Ce compte est vide. Copier l’inventaire local de cet appareil dans ce compte ? Tu pourras ensuite l’envoyer avec Synchro.')){
+         const v=parseData(JSON.parse(legacy));kits=v.kits;historyLog=v.log;importLocal=true
+       }
+     }else throw Error('Lecture impossible')
+   }
+   normalize(kits)
+   if(!persist())alert('Sauvegarde locale indisponible. Exporte les modifications avant de quitter.')
+ }catch(e){
+   if(account){clearTimeout(expiryTimer);forgetLogin();alert('Impossible de charger cet inventaire. Aucune donnée locale remplacée.');location.reload();return}
+   normalize(kits);alert('Lecture locale impossible. Vérifie ta sauvegarde avant toute modification.')
+ }
+ before=compact();loginPage.hidden=true;inventory.hidden=false;render()
+ if(importLocal)syncBox()
+ if(location.hash)locate(location.hash)
+ window.addEventListener('hashchange',()=>locate(location.hash))
+}
+reveal.onclick=()=>{let masked=loginPassword.type==='password';loginPassword.type=masked?'text':'password';reveal.textContent=masked?'Masquer':'Afficher'}
+guest.onclick=()=>{loginBusy(true);loginPassword.value='';enterInventory(null)}
+loginForm.onsubmit=async e=>{
+ e.preventDefault();loginBusy(true);loginMessage.textContent='Connexion en cours…'
+ try{
+  const session=await apiSession('login','',{email:loginEmail.value.trim(),password:loginPassword.value,remember:rememberMe.checked})
+  if(!session.token||!session.id||!Number.isFinite(Date.parse(session.expires)))throw Error()
+  loginPassword.value='';forgetLogin()
+  try{(rememberMe.checked?localStorage:sessionStorage).setItem('dkSession',JSON.stringify(session))}catch{alert('Session limitée à cette page.')}
+  await enterInventory(session)
+ }catch(e){loginMessage.textContent=describe(e)}finally{loginBusy(false)}
+}
+async function resumeLogin(){
+ loginBusy(true)
+ try{
+  const stored=JSON.parse(sessionStorage.dkSession||localStorage.dkSession||'null')
+  if(!stored)return
+  if(!(Date.parse(stored.expires)>Date.now())){forgetLogin();return}
+  loginMessage.textContent='Vérification de la session…'
+  const user=await apiSession('me',stored.token)
+  if(user.id!==stored.id){forgetLogin();return}
+  await enterInventory({...stored,email:user.email})
+ }catch(e){if(e.status===401)forgetLogin();loginMessage.textContent=describe(e)}finally{loginBusy(false)}
+}
+resumeLogin()
 </script></html><!--
 Copyright (c) 2009 Kazuhiko Arase
 Permission is hereby granted, free of charge, to any person obtaining a copy
