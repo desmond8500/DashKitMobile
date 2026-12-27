@@ -1,0 +1,33 @@
+name: Publier DashKits 1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-1.0.0.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: desmond8500/DashKitMobile
+    steps:
+      - name: Vérifier le binaire signé, publier et relire la livraison
+        run: |
+          set -euo pipefail
+          file=DashKits-1.0.0.apk
+          sha=b1aec0084263c3ca0f0ffebfd07b2407b46e024ec0d20f2cce9bceb640b0f8d8
+          gh api repos/$GH_REPO/git/blobs/abdf6c29d7084eb72ca42b3d7ca65a53f87b0600 --jq .content | base64 -d > "$file"
+          echo "$sha  $file" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          "$tools/apksigner" verify --print-certs "$file" | tee cert.txt
+          grep -Fi 'certificate SHA-256 digest: a658c37f2742a7a11cb2cebfab3f5ff7cdb6e0f6ee5f42e7be26f59b1104e6f6' cert.txt
+          if ! gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release create v1.0.0 "$file" SHA256SUMS.txt --target 90f3785cb59ffdcbd60d8b3a7720de881b214ebb --title "DashKits 1.0.0 pour Android" --notes "Première version Android signée. Gestion des kits, contrôle avant départ, photos, synchronisation et détection des mises à jour. Téléchargez DashKits-1.0.0.apk pour installer cette version. Si vous utilisez la version de test, exportez vos données ou synchronisez-les avant de changer d’application. Les deux applications ont des espaces de stockage distincts."
+          fi
+          mkdir verification
+          gh release download v1.0.0 -p "$file" -D verification
+          cmp "$file" "verification/$file"
+          gh release view v1.0.0 --json url,isDraft,isPrerelease,assets --jq '{url,isDraft,isPrerelease,assets:[.assets[].name]}'
